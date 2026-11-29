@@ -1,0 +1,18 @@
+name: Failure notes
+on:
+  repository_dispatch:
+    types:
+      - vercel.deployment.failed
+
+jobs:
+  failure-notes:
+    name: Failure notes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.git.sha }}
+      - name: Discover packages
+        run: |
+          PACKAGES="$(node utils/get-packages.js)"
+          echo "Discovered packages: $PACKAGES"
